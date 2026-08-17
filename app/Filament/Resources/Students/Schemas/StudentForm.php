@@ -4,8 +4,8 @@ namespace App\Filament\Resources\Students\Schemas;
 
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class StudentForm
@@ -31,11 +31,11 @@ class StudentForm
                     ->required(),
                 Select::make('status')
                     ->options([
-            'active' => 'Active',
-            'graduated' => 'Graduated',
-            'transferred' => 'Transferred',
-            'dropped_out' => 'Dropped out',
-        ])
+                        'active' => 'Active',
+                        'graduated' => 'Graduated',
+                        'transferred' => 'Transferred',
+                        'dropped_out' => 'Dropped out',
+                    ])
                     ->default('active')
                     ->required(),
             ]);

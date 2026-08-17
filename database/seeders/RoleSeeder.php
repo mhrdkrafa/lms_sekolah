@@ -19,13 +19,13 @@ class RoleSeeder extends Seeder
             'teacher',
             'student',
             'parent',
-            'finance_staff'
+            'finance_staff',
         ];
 
         foreach ($roles as $role) {
             Role::firstOrCreate([
                 'name' => $role,
-                'guard_name' => 'web'
+                'guard_name' => 'web',
             ]);
         }
     }

@@ -1,0 +1,63 @@
+<?php
+
+namespace App\Filament\Teacher\Resources\Materials;
+
+use App\Filament\Teacher\Resources\Materials\Pages\CreateMaterial;
+use App\Filament\Teacher\Resources\Materials\Pages\EditMaterial;
+use App\Filament\Teacher\Resources\Materials\Pages\ListMaterials;
+use App\Filament\Teacher\Resources\Materials\Schemas\MaterialForm;
+use App\Filament\Teacher\Resources\Materials\Tables\MaterialsTable;
+use App\Models\Material;
+use BackedEnum;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+
+class MaterialResource extends Resource
+{
+    protected static ?string $model = Material::class;
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+    protected static ?string $navigationLabel = 'Materi Belajar';
+
+    protected static \UnitEnum|string|null $navigationGroup = 'Pembelajaran';
+
+
+    public static function form(Schema $schema): Schema
+    {
+        return MaterialForm::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return MaterialsTable::configure($table);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListMaterials::route('/'),
+            'create' => CreateMaterial::route('/create'),
+            'edit' => EditMaterial::route('/{record}/edit'),
+        ];
+    }
+
+    public static function getRecordRouteBindingEloquentQuery(): Builder
+    {
+        return parent::getRecordRouteBindingEloquentQuery()
+            ->withoutGlobalScopes([
+                SoftDeletingScope::class,
+            ]);
+    }
+}

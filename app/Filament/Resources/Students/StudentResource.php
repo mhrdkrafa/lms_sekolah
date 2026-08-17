@@ -22,6 +22,10 @@ class StudentResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?string $navigationLabel = 'Siswa';
+
+    protected static \UnitEnum|string|null $navigationGroup = 'Manajemen Pengguna';
+
     public static function form(Schema $schema): Schema
     {
         return StudentForm::configure($schema);
