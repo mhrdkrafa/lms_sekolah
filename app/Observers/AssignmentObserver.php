@@ -15,7 +15,12 @@ class AssignmentObserver
         $students = $assignment->classSubjectTeacher->classroom->students;
         foreach ($students as $student) {
             if ($student->user) {
-                $student->user->notify(new NewAssignmentNotification($assignment));
+                \Filament\Notifications\Notification::make()
+                    ->title('Tugas Baru: ' . $assignment->title)
+                    ->body('Tugas baru telah dipublikasi di kelas Anda. Batas waktu: ' . $assignment->due_date->format('d M Y H:i'))
+                    ->icon('heroicon-o-clipboard-document-list')
+                    ->info()
+                    ->sendToDatabase($student->user);
             }
         }
     }

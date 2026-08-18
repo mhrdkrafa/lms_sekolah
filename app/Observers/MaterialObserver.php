@@ -32,7 +32,12 @@ class MaterialObserver
         $students = $material->classSubjectTeacher->classroom->students;
         foreach ($students as $student) {
             if ($student->user) {
-                $student->user->notify(new NewMaterialNotification($material));
+                \Filament\Notifications\Notification::make()
+                    ->title('Materi Baru: ' . $material->title)
+                    ->body('Materi baru telah dipublikasi di kelas Anda.')
+                    ->icon('heroicon-o-book-open')
+                    ->success()
+                    ->sendToDatabase($student->user);
             }
         }
     }

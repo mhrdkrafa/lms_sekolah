@@ -38,6 +38,8 @@ class TeacherPanelProvider extends PanelProvider
             ->widgets([
                 AccountWidget::class,
                 FilamentInfoWidget::class,
+                \App\Filament\Widgets\LatestAnnouncementsWidget::class,
+                \App\Filament\Widgets\AcademicCalendarWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,
