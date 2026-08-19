@@ -20,11 +20,13 @@ class GuardianResource extends Resource
 {
     protected static ?string $model = Guardian::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 
-    protected static ?string $navigationLabel = 'Wali Murid';
+    protected static ?string $navigationLabel = 'Orang Tua / Wali';
 
     protected static \UnitEnum|string|null $navigationGroup = 'Manajemen Pengguna';
+
+    protected static ?int $navigationSort = 3;
 
     public static function form(Schema $schema): Schema
     {

@@ -21,10 +21,11 @@ class MaterialResource extends Resource
 {
     protected static ?string $model = Material::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBookOpen;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
 
     protected static \UnitEnum|string|null $navigationGroup = 'Pembelajaran';
 
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $navigationLabel = 'Materi Belajar';
 

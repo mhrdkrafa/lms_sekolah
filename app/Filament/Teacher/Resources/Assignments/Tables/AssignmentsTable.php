@@ -3,9 +3,9 @@
 namespace App\Filament\Teacher\Resources\Assignments\Tables;
 
 use App\Models\ClassSubjectTeacher;
-use Filament\Tables\Actions\BulkActionGroup;
-use Filament\Tables\Actions\DeleteBulkAction;
-use Filament\Tables\Actions\EditAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -72,3 +72,4 @@ class AssignmentsTable
             ]);
     }
 }
+

@@ -61,7 +61,7 @@ class BillsTable
                 //
             ])
             ->recordActions([
-                \Filament\Tables\Actions\Action::make('pay_gateway')
+                \Filament\Actions\Action::make('pay_gateway')
                     ->label('Bayar (Gateway)')
                     ->icon('heroicon-o-credit-card')
                     ->color('primary')
@@ -81,7 +81,7 @@ class BillsTable
                                 ->send();
                         }
                     }),
-                \Filament\Tables\Actions\Action::make('pay_manual')
+                \Filament\Actions\Action::make('pay_manual')
                     ->label('Upload Bukti')
                     ->icon('heroicon-o-document-arrow-up')
                     ->color('warning')
@@ -115,3 +115,4 @@ class BillsTable
             ->toolbarActions([]);
     }
 }
+

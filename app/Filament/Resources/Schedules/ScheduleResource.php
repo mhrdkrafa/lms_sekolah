@@ -20,11 +20,13 @@ class ScheduleResource extends Resource
 {
     protected static ?string $model = Schedule::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClock;
 
     protected static ?string $navigationLabel = 'Jadwal Pelajaran';
 
-    protected static \UnitEnum|string|null $navigationGroup = 'Manajemen Akademik';
+    protected static \UnitEnum|string|null $navigationGroup = 'Manajemen Sekolah';
+
+    protected static ?int $navigationSort = 6;
 
     public static function form(Schema $schema): Schema
     {

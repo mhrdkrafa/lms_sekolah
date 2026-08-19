@@ -20,11 +20,13 @@ class ClassroomResource extends Resource
 {
     protected static ?string $model = Classroom::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingLibrary;
 
-    protected static ?string $navigationLabel = 'Rombongan Belajar';
+    protected static ?string $navigationLabel = 'Ruang Kelas';
 
-    protected static \UnitEnum|string|null $navigationGroup = 'Manajemen Akademik';
+    protected static \UnitEnum|string|null $navigationGroup = 'Manajemen Sekolah';
+
+    protected static ?int $navigationSort = 4;
 
     public static function form(Schema $schema): Schema
     {

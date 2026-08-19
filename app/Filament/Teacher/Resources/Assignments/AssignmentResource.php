@@ -19,11 +19,13 @@ class AssignmentResource extends Resource
 {
     protected static ?string $model = Assignment::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentCheck;
 
     protected static ?string $navigationLabel = 'Tugas';
 
     protected static \UnitEnum|string|null $navigationGroup = 'Pembelajaran';
+
+    protected static ?int $navigationSort = 3;
 
 
     public static function form(Schema $schema): Schema

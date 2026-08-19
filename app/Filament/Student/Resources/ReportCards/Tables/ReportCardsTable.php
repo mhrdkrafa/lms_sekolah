@@ -39,7 +39,7 @@ class ReportCardsTable
                 //
             ])
             ->recordActions([
-                \Filament\Tables\Actions\Action::make('cetak_pdf')
+                \Filament\Actions\Action::make('cetak_pdf')
                     ->label('Unduh PDF')
                     ->icon('heroicon-o-arrow-down-tray')
                     ->color('primary')
@@ -52,3 +52,4 @@ class ReportCardsTable
             ]);
     }
 }
+

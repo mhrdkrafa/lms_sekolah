@@ -13,6 +13,11 @@ class Assignment extends Model
         'allow_late_submission' => 'boolean',
     ];
 
+    public function classSubjectTeacher()
+    {
+        return $this->belongsTo(ClassSubjectTeacher::class, 'class_subject_teacher_id');
+    }
+
     public function attachments()
     {
         return $this->hasMany(AssignmentAttachment::class);

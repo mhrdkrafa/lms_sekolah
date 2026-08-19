@@ -4,16 +4,16 @@ namespace App\Filament\Resources\Announcements\Schemas;
 
 use Filament\Schemas\Schema;
 use Filament\Schemas\Components\Section;
-use Filament\Schemas\Components\TextInput;
-use Filament\Schemas\Components\Select;
-use Filament\Schemas\Components\Toggle;
-use FilamentTiptapEditor\TiptapEditor;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\RichEditor;
 
 class AnnouncementForm
 {
     public static function configure(Schema $schema): Schema
     {
-        return $schema->schema([
+        return $schema->components([
             Section::make('Detail Pengumuman')
                 ->schema([
                     TextInput::make('title')
@@ -58,9 +58,8 @@ class AnnouncementForm
 
             Section::make('Konten Pengumuman')
                 ->schema([
-                    TiptapEditor::make('content')
+                    RichEditor::make('content')
                         ->label('')
-                        ->profile('default')
                         ->required()
                         ->columnSpanFull(),
                 ]),

@@ -4,10 +4,10 @@ namespace App\Filament\Teacher\Resources\Exams\Tables;
 
 use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Actions\EditAction;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\BulkActionGroup;
-use Filament\Tables\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
 
 class ExamsTable
 {
@@ -54,7 +54,7 @@ class ExamsTable
                 //
             ])
             ->actions([
-                \Filament\Tables\Actions\Action::make('report')
+                \Filament\Actions\Action::make('report')
                     ->label('Laporan')
                     ->icon('heroicon-o-chart-bar')
                     ->color('info')
@@ -69,3 +69,4 @@ class ExamsTable
             ]);
     }
 }
+

@@ -20,11 +20,13 @@ class BillingTypeResource extends Resource
 {
     protected static ?string $model = BillingType::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBanknotes;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
 
     protected static \UnitEnum|string|null $navigationGroup = 'Keuangan';
 
-    protected static ?string $navigationLabel = 'Jenis Tagihan';
+    protected static ?string $navigationLabel = 'Tipe Tagihan';
+
+    protected static ?int $navigationSort = 1;
 
     public static function form(Schema $schema): Schema
     {

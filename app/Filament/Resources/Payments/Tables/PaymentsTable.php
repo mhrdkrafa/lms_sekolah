@@ -50,7 +50,7 @@ class PaymentsTable
                 TrashedFilter::make(),
             ])
             ->recordActions([
-                \Filament\Tables\Actions\Action::make('verify')
+                \Filament\Actions\Action::make('verify')
                     ->label('Verifikasi')
                     ->icon('heroicon-o-check-circle')
                     ->color('success')
@@ -72,7 +72,7 @@ class PaymentsTable
                             ]);
                         }
                     }),
-                \Filament\Tables\Actions\Action::make('reject')
+                \Filament\Actions\Action::make('reject')
                     ->label('Tolak')
                     ->icon('heroicon-o-x-circle')
                     ->color('danger')
@@ -101,3 +101,4 @@ class PaymentsTable
             ]);
     }
 }
+

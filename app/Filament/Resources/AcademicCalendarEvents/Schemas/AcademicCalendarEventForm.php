@@ -14,9 +14,10 @@ class AcademicCalendarEventForm
     {
         return $schema
             ->components([
-                TextInput::make('semester_id')
-                    ->required()
-                    ->numeric(),
+                Select::make('semester_id')
+                    ->relationship('semester', 'name')
+                    ->getOptionLabelFromRecordUsing(fn ($record) => "Semester {$record->name} (" . ($record->academicYear->year ?? 'N/A') . ")")
+                    ->required(),
                 TextInput::make('title')
                     ->required(),
                 Textarea::make('description')

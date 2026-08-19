@@ -73,7 +73,7 @@ class StudentGradesTable
                     ->relationship('gradeComponent', 'name'),
             ])
             ->headerActions([
-                \Filament\Tables\Actions\Action::make('tarik_tugas')
+                \Filament\Actions\Action::make('tarik_tugas')
                     ->label('Tarik Nilai Tugas')
                     ->icon('heroicon-o-arrow-down-tray')
                     ->color('warning')
@@ -89,7 +89,7 @@ class StudentGradesTable
                         }
 
                         // Cari semua submission tugas dari mapel guru ini
-                        $submissions = \App\Models\AssignmentSubmission::whereHas('assignment', function ($q) use ($teacherId) {
+                        $submissions = \App\Models\AssignmentSubmission::with(['assignment', 'student.classrooms'])->whereHas('assignment', function ($q) use ($teacherId) {
                             $q->where('teacher_id', $teacherId);
                         })->whereNotNull('score')->get();
 
@@ -120,7 +120,7 @@ class StudentGradesTable
                         }
                         \Filament\Notifications\Notification::make()->title("Berhasil menarik $count nilai tugas")->success()->send();
                     }),
-                \Filament\Tables\Actions\Action::make('tarik_ujian')
+                \Filament\Actions\Action::make('tarik_ujian')
                     ->label('Tarik Nilai Ujian')
                     ->icon('heroicon-o-arrow-down-tray')
                     ->color('success')
@@ -131,7 +131,7 @@ class StudentGradesTable
                         // Asumsi Exam terhubung ke subject
                         $exams = \App\Models\Exam::where('created_by', \Illuminate\Support\Facades\Auth::id())->pluck('id');
                         
-                        $sessions = \App\Models\ExamSession::whereIn('exam_id', $exams)->where('status', 'finished')->get();
+                        $sessions = \App\Models\ExamSession::with(['exam', 'student.classrooms'])->whereIn('exam_id', $exams)->where('status', 'finished')->get();
                         
                         $count = 0;
                         foreach ($sessions as $session) {
@@ -165,7 +165,7 @@ class StudentGradesTable
                         }
                         \Filament\Notifications\Notification::make()->title("Berhasil menarik $count nilai ujian")->success()->send();
                     }),
-                \Filament\Tables\Actions\CreateAction::make()->label('Input Manual'),
+                \Filament\Actions\CreateAction::make()->label('Input Manual'),
             ])
             ->recordActions([
                 EditAction::make(),
@@ -177,3 +177,4 @@ class StudentGradesTable
             ]);
     }
 }
+

@@ -24,7 +24,9 @@ class PaymentResource extends Resource
 
     protected static \UnitEnum|string|null $navigationGroup = 'Keuangan';
 
-    protected static ?string $navigationLabel = 'Pembayaran & Verifikasi';
+    protected static ?string $navigationLabel = 'Pembayaran';
+
+    protected static ?int $navigationSort = 3;
 
     public static function form(Schema $schema): Schema
     {

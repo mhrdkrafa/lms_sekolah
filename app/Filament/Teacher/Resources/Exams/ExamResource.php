@@ -18,11 +18,13 @@ class ExamResource extends Resource
 {
     protected static ?string $model = Exam::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedComputerDesktop;
     
-    protected static ?string $navigationLabel = 'Ujian / Kuis';
+    protected static ?string $navigationLabel = 'Sesi Ujian';
 
-    protected static \UnitEnum|string|null $navigationGroup = 'Ujian (CBT)';
+    protected static \UnitEnum|string|null $navigationGroup = 'Ujian & CBT';
+
+    protected static ?int $navigationSort = 2;
 
     public static function form(Schema $schema): Schema
     {

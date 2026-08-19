@@ -55,7 +55,7 @@ class ReportCardsTable
                     }),
             ])
             ->headerActions([
-                \Filament\Tables\Actions\Action::make('generate_report_cards')
+                \Filament\Actions\Action::make('generate_report_cards')
                     ->label('Generate Rapor Kelas')
                     ->icon('heroicon-o-cpu-chip')
                     ->color('primary')
@@ -86,7 +86,7 @@ class ReportCardsTable
                     }),
             ])
             ->recordActions([
-                \Filament\Tables\Actions\Action::make('finalisasi')
+                \Filament\Actions\Action::make('finalisasi')
                     ->label('Finalisasi')
                     ->icon('heroicon-o-check-circle')
                     ->color('success')
@@ -99,7 +99,7 @@ class ReportCardsTable
                         ]);
                         \Filament\Notifications\Notification::make()->title('Rapor di-finalisasi')->success()->send();
                     }),
-                \Filament\Tables\Actions\Action::make('cetak_pdf')
+                \Filament\Actions\Action::make('cetak_pdf')
                     ->label('Cetak PDF')
                     ->icon('heroicon-o-printer')
                     ->color('info')
@@ -114,3 +114,4 @@ class ReportCardsTable
             ]);
     }
 }
+

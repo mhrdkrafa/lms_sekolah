@@ -5,7 +5,7 @@ namespace App\Filament\Student\Resources\Exams\Tables;
 use App\Models\AcademicYear;
 use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Actions\Action;
+use Filament\Actions\Action;
 
 class ExamsTable
 {
@@ -67,8 +67,7 @@ class ExamsTable
                     ->label('Status Anda')
                     ->badge()
                     ->state(function ($record) {
-                        $studentId = auth()->user()->student->id;
-                        $session = $record->sessions()->where('student_id', $studentId)->latest()->first();
+                        $session = $record->sessions->sortByDesc('created_at')->first();
                         
                         if (!$session) return 'Belum Dikerjakan';
                         if ($session->status === 'in_progress') return 'Sedang Mengerjakan';
@@ -99,11 +98,9 @@ class ExamsTable
                         if ($record->end_time && $now->gt($record->end_time)) return false;
 
                         // Cek attempt
-                        $studentId = auth()->user()->student->id;
-                        $session = $record->sessions()->where('student_id', $studentId)
-                            ->whereIn('status', ['submitted', 'expired'])->count();
+                        $sessionCount = $record->sessions->whereIn('status', ['submitted', 'expired'])->count();
                         
-                        return $session < $record->max_attempts;
+                        return $sessionCount < $record->max_attempts;
                     })
                     ->action(function ($record) {
                         // Redirect to take exam page
@@ -114,8 +111,7 @@ class ExamsTable
                     ->icon('heroicon-o-eye')
                     ->color('success')
                     ->visible(function ($record) {
-                        $studentId = auth()->user()->student->id;
-                        $session = $record->sessions()->where('student_id', $studentId)->latest()->first();
+                        $session = $record->sessions->sortByDesc('created_at')->first();
                         return $session && in_array($session->status, ['submitted', 'expired']);
                     })
                     ->action(function ($record) {
@@ -124,3 +120,4 @@ class ExamsTable
             ]);
     }
 }
+

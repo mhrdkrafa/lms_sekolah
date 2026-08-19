@@ -18,11 +18,13 @@ class InvoiceResource extends Resource
 {
     protected static ?string $model = Invoice::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
+    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentCurrencyDollar;
 
     protected static \UnitEnum|string|null $navigationGroup = 'Keuangan';
 
-    protected static ?string $navigationLabel = 'Invoices / Kwitansi';
+    protected static ?string $navigationLabel = 'Invoice / Kwitansi';
+
+    protected static ?int $navigationSort = 4;
 
     public static function form(Schema $schema): Schema
     {

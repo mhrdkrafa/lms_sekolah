@@ -20,11 +20,13 @@ class BillResource extends Resource
 {
     protected static ?string $model = Bill::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCreditCard;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedReceiptPercent;
 
     protected static \UnitEnum|string|null $navigationGroup = 'Keuangan';
 
-    protected static ?string $navigationLabel = 'Tagihan Siswa';
+    protected static ?string $navigationLabel = 'Tagihan / Bill';
+
+    protected static ?int $navigationSort = 2;
 
     public static function form(Schema $schema): Schema
     {

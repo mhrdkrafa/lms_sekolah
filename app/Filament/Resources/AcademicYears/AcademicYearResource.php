@@ -20,11 +20,13 @@ class AcademicYearResource extends Resource
 {
     protected static ?string $model = AcademicYear::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
 
     protected static ?string $navigationLabel = 'Tahun Ajaran';
 
-    protected static \UnitEnum|string|null $navigationGroup = 'Manajemen Akademik';
+    protected static \UnitEnum|string|null $navigationGroup = 'Manajemen Sekolah';
+
+    protected static ?int $navigationSort = 1;
 
     public static function form(Schema $schema): Schema
     {

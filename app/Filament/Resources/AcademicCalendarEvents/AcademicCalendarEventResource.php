@@ -20,11 +20,13 @@ class AcademicCalendarEventResource extends Resource
 {
     protected static ?string $model = AcademicCalendarEvent::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendar;
 
     protected static ?string $navigationLabel = 'Agenda Kalender';
 
-    protected static \UnitEnum|string|null $navigationGroup = 'Manajemen Akademik';
+    protected static \UnitEnum|string|null $navigationGroup = 'Informasi Publik';
+
+    protected static ?int $navigationSort = 2;
 
     public static function form(Schema $schema): Schema
     {

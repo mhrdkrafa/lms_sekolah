@@ -20,11 +20,13 @@ class ClassSubjectTeacherResource extends Resource
 {
     protected static ?string $model = ClassSubjectTeacher::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedAcademicCap;
 
-    protected static ?string $navigationLabel = 'Penugasan Mengajar';
+    protected static ?string $navigationLabel = 'Pengajar Kelas';
 
-    protected static \UnitEnum|string|null $navigationGroup = 'Manajemen Akademik';
+    protected static \UnitEnum|string|null $navigationGroup = 'Pembelajaran';
+
+    protected static ?int $navigationSort = 1;
 
     public static function form(Schema $schema): Schema
     {

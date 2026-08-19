@@ -10,6 +10,15 @@ class Announcement extends Model
 {
     use HasFactory;
 
+    protected static function booted()
+    {
+        static::creating(function ($model) {
+            if (empty($model->created_by)) {
+                $model->created_by = \Illuminate\Support\Facades\Auth::id();
+            }
+        });
+    }
+
     protected $fillable = [
         'title',
         'content',

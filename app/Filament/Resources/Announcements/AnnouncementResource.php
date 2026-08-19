@@ -21,6 +21,7 @@ class AnnouncementResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-megaphone';
     protected static ?string $navigationLabel = 'Pengumuman';
     protected static \UnitEnum|string|null $navigationGroup = 'Informasi Publik';
+    protected static ?int $navigationSort = 1;
 
     public static function form(Schema $schema): Schema
     {

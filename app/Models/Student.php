@@ -9,6 +9,16 @@ class Student extends Model
 {
     protected $fillable = ['user_id', 'nis', 'nisn', 'gender', 'birth_place', 'birth_date', 'address', 'enrollment_date', 'status'];
 
+    public function user()
+    {
+        return $this->belongsTo(\App\Models\User::class);
+    }
+
+    public function guardians(): BelongsToMany
+    {
+        return $this->belongsToMany(Guardian::class);
+    }
+
     public function classrooms(): BelongsToMany
     {
         return $this->belongsToMany(Classroom::class)

@@ -18,11 +18,13 @@ class QuestionBankResource extends Resource
 {
     protected static ?string $model = QuestionBank::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCircleStack;
 
     protected static ?string $navigationLabel = 'Bank Soal';
 
-    protected static \UnitEnum|string|null $navigationGroup = 'Ujian (CBT)';
+    protected static \UnitEnum|string|null $navigationGroup = 'Ujian & CBT';
+
+    protected static ?int $navigationSort = 1;
 
 
     public static function form(Schema $schema): Schema

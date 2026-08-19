@@ -20,7 +20,10 @@ class QuestionBankForm
                 Select::make('subject_id')
                     ->label('Mata Pelajaran')
                     ->options(function () {
-                        $teacherId = auth()->user()->teacher->id;
+                        $teacherId = auth()->user()->teacher?->id;
+                        if (!$teacherId) {
+                            return \App\Models\Subject::pluck('name', 'id');
+                        }
                         return \App\Models\ClassSubjectTeacher::with('subject')
                             ->where('teacher_id', $teacherId)
                             ->get()
